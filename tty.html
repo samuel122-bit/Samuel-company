@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Samuel Company</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    color:#333;
+    overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+    background:linear-gradient(135deg,#0f172a,#2563eb);
+    color:white;
+    padding:20px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+.top-text{
+    overflow:hidden;
+    white-space:nowrap;
+    border-right:3px solid white;
+    width:0;
+    animation:typing 6s steps(50,end) infinite alternate;
+    font-size:22px;
+    font-weight:bold;
+}
+
+@keyframes typing{
+    from{width:0}
+    to{width:100%}
+}
+
+.info{
+    margin-top:10px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+}
+
+.info p{
+    margin:5px 0;
+    font-size:15px;
+}
+
+/* HERO */
+.hero{
+    min-height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+    background:linear-gradient(to right,#dbeafe,#eff6ff);
+}
+
+.hero-content{
+    max-width:700px;
+    animation:fadeUp 1.5s ease;
+}
+
+.hero h1{
+    font-size:50px;
+    color:#1e3a8a;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:20px;
+    line-height:1.8;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:14px 30px;
+    background:#2563eb;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+    transition:0.3s;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+    background:#1e40af;
+}
+
+/* SERVICES */
+.services{
+    padding:70px 20px;
+    text-align:center;
+}
+
+.services h2{
+    font-size:40px;
+    margin-bottom:40px;
+    color:#1e3a8a;
+}
+
+.box-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.box{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.5s;
+    opacity:0;
+    transform:translateY(50px);
+}
+
+.box.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.box:hover{
+    transform:translateY(-10px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.box h3{
+    margin-bottom:15px;
+    color:#2563eb;
+}
+
+/* CONTACT */
+.contact{
+    padding:70px 20px;
+    background:#e0ecff;
+}
+
+.contact h2{
+    text-align:center;
+    margin-bottom:30px;
+    font-size:40px;
+    color:#1e3a8a;
+}
+
+form{
+    max-width:600px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+input, textarea{
+    width:100%;
+    padding:15px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:10px;
+    outline:none;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    font-size:18px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#1e40af;
+}
+
+/* WHATSAPP */
+.whatsapp{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#25d366;
+    color:white;
+    padding:15px 20px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:bold;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-10px)}
+}
+
+/* ANIMATION */
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+footer{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="top-text">
+        Welcome to Samuel Company Website
+    </div>
+
+    <div class="info">
+        <p id="greeting"></p>
+        <p id="datetime"></p>
+    </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Samuel Company</h1>
+
+        <p>
+            We develop modern software, professional websites,
+            mobile applications, and amazing games for businesses
+            and individuals around the world.
+        </p>
+
+        <a href="#contact" class="btn">Contact Us</a>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+    <h2>Our Services</h2>
+
+    <div class="box-container">
+
+        <div class="box">
+            <h3>Software Development</h3>
+            <p>
+                We create desktop software and business systems
+                with modern technologies.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>Game Development</h3>
+            <p>
+                We build exciting 2D and 3D games with smooth
+                graphics and gameplay.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>Web Design</h3>
+            <p>
+                We design responsive and beautiful websites
+                for companies and brands.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>Web Development</h3>
+            <p>
+                We develop dynamic websites using HTML, CSS,
+                JavaScript and backend technologies.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <h2>Email Contact Form</h2>
+
+    <form action="https://formspree.io/f/mrejylae" method="POST">
+        <input type="text" placeholder="Enter your name" required name="name">
+
+        <input type="email" placeholder="Enter your email" required name="email">
+
+        <textarea rows="6" placeholder="Write your message" name="message"></textarea>
+
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<!-- WHATSAPP -->
+<a class="whatsapp"
+href="https://wa.me/23409114089456"
+target="_blank">
+WhatsApp
+</a>
+
+<footer>
+    <p>© 2026 Samuel Company | All Rights Reserved</p>
+</footer>
+
+<script>
+// DATE AND TIME
+function updateDateTime(){
+    const now = new Date();
+
+    document.getElementById("datetime").innerHTML =
+    now.toLocaleDateString() + " | " +
+    now.toLocaleTimeString();
+
+    let hour = now.getHours();
+    let greeting = "";
+
+    if(hour < 12){
+        greeting = "Good Morning User";
+    }
+    else if(hour < 18){
+        greeting = "Good Afternoon User";
+    }
+    else{
+        greeting = "Good Evening User";
+    }
+
+    document.getElementById("greeting").innerHTML = greeting;
+}
+
+setInterval(updateDateTime,1000);
+updateDateTime();
+
+// SCROLL ANIMATION
+const boxes = document.querySelectorAll(".box");
+
+window.addEventListener("scroll", () => {
+
+    boxes.forEach(box => {
+
+        const boxTop = box.getBoundingClientRect().top;
+
+        if(boxTop < window.innerHeight - 100){
+            box.classList.add("show");
+        }
+
+    });
+
+});
+</script>
+
+</body>
+</html>

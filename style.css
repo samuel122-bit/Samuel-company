@@ -1,0 +1,85 @@
+body {
+    margin:0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #4f46e5, #9333ea);
+}
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    width: 340px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 0.5s ease;
+    margin: 60px auto;
+}
+h2 {
+    margin-bottom: 10px;
+}
+p {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 20px;
+}
+.otp-container {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+.otp-input {
+    width: 45px;
+    height: 50px;
+    font-size: 22px;
+    text-align: center;
+    border:2px solid #ddd
+    ;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.2s;
+}
+.otp-input:focus {
+    transform: scale(1.05);
+    border-color: #4f46e5;
+}
+button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    background: #4f46e5;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.button:hover {
+    background: #3730a3;
+}
+.timer {
+    font-weight: bold;
+}
+.resend {
+    margin-top: 15px;
+    color: #555;
+    font-size: 13px;
+}
+.resend span {
+    color: #4f46e5;
+    cursor: pointer;
+    font-weight: bold;
+}
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(10px);}
+    to {
+        opacity: 1; transform: translateX(0);
+    }
+}
+.success {
+    color: green;
+}
+.error {
+    color: red;
+}

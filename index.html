@@ -1,32 +1,124 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <title>OTP verification code</title>
-  
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samuel Company</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-  <div class="card">
-    <h2>Verify OTP</h2>
-    <p>Enter the 6-digit  cod sent to your email on your device</p>
-    <div class="otp-container">
-      <input type="text" maxlength="1" class="otp-input"/>
-      <input type="text" maxlength="1" class="otp-input"/>
-      <input type="text" maxlength="1" class="otp-input"/>
-      <input type="text" maxlength="1" class="otp-input"/>
-      <input type="text" maxlength="1" class="otp-input"/>
-      <input type="text" maxlength="1" class="otp-input"/>
-    </div>
-    <button type="submit" onclick="verifyOTP()">Verify OTP</button>
-    <div class="msg" id="msg"></div>
-    <div class="resend">Resend OTP in <span class="timer" id="timer">30</span></div>
-  </div>
-  
-  <script src="main.js"></script>
+    <header>
+        <div class="top-text">Welcome to Samuel Company Website</div>
+        <div class="info">
+            <p id="greeting"></p>
+            <p id="datetime"></p>
+        </div>
+    </header>
+
+    <section class="chirstmas">
+        <div class="lights">
+            <span class="bulb"></span>
+            <span class="bulb"></span>
+            <span class="bulb"></span>
+            <span class="bulb"></span>
+            <span class="bulb"></span>
+            <span class="bulb"></span>
+        </div>
+        <h2> Merry Christmas! </h2>
+        <p>
+            Wishing you joy, happiness and success from Samuel Company
+        </p>
+    </section>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Samuel Company</h1>
+            <p>
+                We develop modern software, profession website, mobile application and amazing games for business and individuals around the world
+            </p>
+            <a href="#contact" class="btn">Contact Us</a>
+        </div>
+    </section>
+
+    <section class="services">
+        <h2>Our Services</h2>
+        <div class="box-container">
+
+            <div class="box">
+                <h3>Software Development</h3>
+                <p>
+                    We create desktop software and business system with modern technologies
+                </p>
+            </div>
+
+            <div class="box">
+                <h3>Game Development</h3>
+                <p>
+                    We build exciting 2D and 3D games with smooth graphics and gameplay.
+                </p>
+            </div>
+
+            <div class="box">
+                <h3>Web Design</h3>
+                <p>
+                    We design responsive and beautiful websites for companies and brands.
+                </p>
+            </div>
+
+            <div class="box">
+                <h3>Web Development</h3>
+                <p>
+                    We develop dynamic websites using HTML, CSS, Javascript and backened technologies
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="languages">
+        <h2>Programming Language & Technologies</h2>
+        <p>
+            We use modern programming technologies to build powerful digital solution
+        </p>
+        <div class="language-container">
+            <div class="language">
+                <h3 class="html-color">HTML5</h3>
+                <p>
+                    We use HTML to structure websites and organize web page content
+                </p>
+            </div>
+            <div class="language">
+                <h3 class="css-color">CSS3</h3>
+                <p>
+                    We use CSS to design responsive website, beautiful layout and animations
+                </p>
+            </div>
+            <div class="language">
+                <h3 class="js-color">JavaScript</h3>
+                <p>We use JavaScript to create interactive website and dynamic applications</p>
+            </div>
+            <div class="language">
+                <h3 class="python-color">Python</h3>
+                <p>
+                    We use Python for automation, backend development and software application
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2>Email Contact Form</h2>
+        <form action="https://formspree.io/f/mrejylae" method="POST">
+            <input type="text" placeholder="Enter your name" required>
+            <input type="email" placeholder="Enter your email" required>
+            <textarea rows="6" placeholder="Write your message"></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+    <a class="whatsapp" href="https://wa.me/23409114089456" target="_blank">Whatsapp</a>
+
+    <footer>
+        <p>&copy; 2026 Samuel Company | All Rights Reserved</p>
+    </footer>
+    <script src="main.js"></script>
 </body>
 </html>

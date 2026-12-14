@@ -1,49 +1,30 @@
-const otp_inputs = document.querySelectorAll(".otp-input")
-const timerEl = document.getElementById("timer")
-let time = 30
-const msg = document.getElementById("msg")
-otp_inputs.forEach((otp_input, index) => {
-  otp_input.addEventListener("input", (e) => {
-    const value = e.target.value
-    if(value && index < otp_inputs.length - 1) {
-      otp_inputs[index + 1].focus()
+//const user = prompt("Enter your name: ")
+function UpdateDateTime() {
+    const now = new Date()
+    document.getElementById("datetime").innerHTML = now.toLocaleDateString() + " | " + now.toLocaleTimeString()
+    let hours = now.getHours()
+    console.log(hours)
+    let greeting = ""
+    if(hours < 12) {
+        greeting = "Good Morning " //+ user
     }
-  })
-  otp_input.addEventListener("keydown", (e) => {
-    if(e.key === "Backspace" && !otp_input.value && index > 0) {
-      otp_inputs[index - 1].focus()
+    else if (hours < 18) {
+        greeting = "Good Afternoon " //+ user
+    } else {
+        greeting = "Good Evening " //+ user
     }
-  })
-})
-otp_inputs[0].addEventListener("paste", (e) => {
-  let paste = (e.clipboardData || window.clipboardData).getData("text")
-  paste = paste.slice(0, 6).split("")
-  otp_inputs.forEach((otp_input, index) => {
-    otp_input.value = paste[index] || ""
-  })
-  e.preventDefault()
-})
-const timer = setInterval(() => {
-  time --
-  timerEl.textContent = time
-  if(time <= 0) {
-    clearInterval(timer)
-    timerEl.textContent = "0"
-  }
-}, 1000)
-function verifyOTP() {
-  let otp = ""
-  otp_inputs.forEach(input => otp += input.value)
-  if(otp.length < 6) {
-    msg.textContent = "Please enter complete OTP"
-    msg.className = "msg error"
-    return
-  }
-  if (otp === "123456") {
-    msg.textContent = "OTP Verified Successfully"
-    msg.className = "msg success"
-  } else {
-    msg.textContent = "Invalid OTP"
-    msg.className = "msg error"
-  }
+    document.getElementById("greeting").innerHTML = greeting
 }
+setInterval(UpdateDateTime, 1000)
+UpdateDateTime()
+boxes = document.querySelectorAll(".box, .language")
+
+window.addEventListener("scroll", () => {
+    boxes.forEach(box => {
+        boxTop = box.getBoundingClientRect().top
+        if(boxTop < window.innerHeight - 100) {
+            box.classList.add("show")
+        }
+    })
+})
+window.dispatchEvent(new Event('scroll'))
